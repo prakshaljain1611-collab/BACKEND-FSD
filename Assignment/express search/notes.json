@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "title": "Introduction to Express.js",
+    "content": "Express is a minimal and flexible Node.js web application framework that provides a robust set of features for web and mobile applications. It makes routing and middleware setup seamless.",
+    "category": "Backend",
+    "createdAt": "2026-09-15T09:30:00.000Z",
+    "updatedAt": "2026-09-15T09:30:00.000Z"
+  },
+  {
+    "id": 2,
+    "title": "Understanding Query Parameters in REST APIs",
+    "content": "Query strings like ?search=keyword or ?filter=active are accessed in Express via req.query. They are useful for searching, pagination, sorting, and filtering collections.",
+    "category": "Backend",
+    "createdAt": "2026-09-18T14:15:00.000Z",
+    "updatedAt": "2026-09-18T14:15:00.000Z"
+  },
+  {
+    "id": 3,
+    "title": "React Component Lifecycle and Hooks",
+    "content": "React functional components utilize hooks like useState and useEffect to manage state and side effects. Always ensure dependency arrays are correctly populated to prevent infinite loops.",
+    "category": "Frontend",
+    "createdAt": "2026-09-20T11:00:00.000Z",
+    "updatedAt": "2026-09-20T11:00:00.000Z"
+  },
+  {
+    "id": 4,
+    "title": "MongoDB Indexing Best Practices",
+    "content": "Indexes support the efficient execution of queries in MongoDB. Without indexes, MongoDB must perform a collection scan, examining every document in a collection to select matching documents.",
+    "category": "Database",
+    "createdAt": "2026-09-24T16:45:00.000Z",
+    "updatedAt": "2026-09-24T16:45:00.000Z"
+  },
+  {
+    "id": 5,
+    "title": "JavaScript Promises & Async/Await Guide",
+    "content": "Async functions return a Promise implicitly. Using try/catch blocks with await simplifies asynchronous error handling compared to chaining .then() and .catch().",
+    "category": "JavaScript",
+    "createdAt": "2026-09-28T10:20:00.000Z",
+    "updatedAt": "2026-09-28T10:20:00.000Z"
+  },
+  {
+    "id": 6,
+    "title": "ujivnbnmb",
+    "content": "dtriouytryhgkttrgijihhjhj hiuhuh jhiuhyuyuyyl",
+    "category": "frontend",
+    "createdAt": "2026-10-01T05:54:22.853Z",
+    "updatedAt": "2026-10-01T05:54:22.853Z"
+  }
+]

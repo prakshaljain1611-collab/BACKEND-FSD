@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes Search App</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand">
+        <div class="brand-icon">📝</div>
+        <div>
+          <h1>Notes Search</h1>
+          <p class="tagline">Instant keyword search & organization for your notes</p>
+        </div>
+      </div>
+      <button id="open-create-modal" class="btn btn-primary">
+        <span class="btn-icon">+</span> New Note
+      </button>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- Search and Filter Bar -->
+    <section class="controls-card">
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input 
+          type="text" 
+          id="search-input" 
+          placeholder="Search by keywords in title, content, or category..." 
+          autocomplete="off"
+        >
+        <button id="clear-search" class="clear-btn" title="Clear search" hidden>&times;</button>
+      </div>
+
+      <div class="controls-row">
+        <!-- Categories filter pills -->
+        <div class="categories-filter" id="categories-container">
+          <button class="category-pill active" data-category="all">All</button>
+          <!-- Dynamic category pills injected here -->
+        </div>
+
+        <!-- Sort dropdown -->
+        <div class="sort-wrapper">
+          <label for="sort-select">Sort by:</label>
+          <select id="sort-select">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="title">Title (A-Z)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Status Bar -->
+    <div class="results-header">
+      <div id="results-count" class="results-count">Loading notes...</div>
+      <div id="active-query-badge" class="active-query-badge" hidden>
+        Query: "<span id="query-text"></span>"
+        <button id="remove-query-btn" class="badge-remove">&times;</button>
+      </div>
+    </div>
+
+    <!-- Notes Grid -->
+    <div id="notes-grid" class="notes-grid">
+      <!-- Dynamic note cards injected here -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="empty-state" hidden>
+      <div class="empty-icon">🔎</div>
+      <h3 id="empty-title">No notes found</h3>
+      <p id="empty-description">Try adjusting your search terms or filters to find what you're looking for.</p>
+      <button id="reset-filters-btn" class="btn btn-secondary">Clear Search & Filters</button>
+    </div>
+  </main>
+
+  <!-- Note Modal (Create & Edit) -->
+  <div id="note-modal" class="modal" hidden>
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-title">Create Note</h2>
+        <button id="close-modal" type="button" class="close-btn" title="Close" aria-label="Close">&times;</button>
+      </div>
+      <form id="note-form">
+        <input type="hidden" id="note-id">
+        <div class="form-group">
+          <label for="note-title-input">Title <span class="required">*</span></label>
+          <input 
+            type="text" 
+            id="note-title-input" 
+            placeholder="e.g. Express Route Handlers" 
+            required
+          >
+        </div>
+        <div class="form-group">
+          <label for="note-category-input">Category</label>
+          <input 
+            type="text" 
+            id="note-category-input" 
+            placeholder="e.g. Backend, Frontend, Study, Ideas" 
+            list="category-suggestions"
+          >
+          <datalist id="category-suggestions"></datalist>
+        </div>
+        <div class="form-group">
+          <label for="note-content-input">Content <span class="required">*</span></label>
+          <textarea 
+            id="note-content-input" 
+            rows="6" 
+            placeholder="Write your note content here..." 
+            required
+          ></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancel-modal" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="save-note-btn" class="btn btn-primary">Save Note</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
